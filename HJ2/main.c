@@ -4,7 +4,7 @@
 保证字符 c 要么为字母、要么为数字。*/
 
 /*输入描述：
-第一行输入一个长度 
+第一行输入一个长度
 1≦length(s)≦10^3
 由大小写字母、数字和空格构成的字符串 s 。保证首尾不为空格。
 第二行输入一个字符 c，保证 c 为大小写字母或数字。*/
@@ -19,27 +19,26 @@
 /*功能实现思路：统计字符出现次数，并且忽略大小写，那么就是哈希统计表，或者循环遍历统计，这里直接使用哈希统计表即可*/
 #include<stdio.h>
 #include <ctype.h>
-int main()
-{
+int main() {
     unsigned int table[0xff] = {0};
     char input_char = '\0';
-    while(scanf("%c",&input_char)!=EOF){
-        if(input_char == '\n'){
+    while (scanf("%c", &input_char) != EOF) {
+        if (input_char == '\n') {
             break;
         }
         table[input_char]++;
     }
     char checke_char = '\0';
-    scanf("%c",&checke_char);
+    scanf("%c", &checke_char);
     unsigned int output = table[checke_char];
-    if(isalpha(checke_char)){
-      if(isupper(checke_char)){
-         output += table[((int)tolower(checke_char))]
-      }else{
-        output += table[((int)toupper(checke_char))]
-      }
+    if (isalpha(checke_char)) {
+        if (isupper(checke_char)) {
+            output += table[((int)tolower(checke_char))];
+        } else {
+            output += table[((int)toupper(checke_char))];
+        }
     }
-    printf("%d\n",output);
+    printf("%d\n", output);
     return 0;
 }
 
